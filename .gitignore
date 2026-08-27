@@ -1,0 +1,39 @@
+# Environment and secrets
+.env
+*.env
+!.env.example
+
+# JavaScript dependencies and build output
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Python environments, caches, and generated local dependencies
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pydeps/
+.vendor/
+
+# IDE and editor files
+.idea/
+.vscode/
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+.history/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage and local logs
+.coverage
+htmlcov/
+*.log

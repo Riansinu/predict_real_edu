@@ -1,0 +1,219 @@
+[
+  {
+    "id": "series-01",
+    "index": 1,
+    "title": "Two Bulbs In Series",
+    "shortTitle": "Two bulbs in series",
+    "concept": "series_resistance",
+    "targets": ["Series resistance", "Resistance & brightness"],
+    "question": "If a second identical bulb is added in series, what happens to bulb 1?",
+    "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+    "correctOption": "Gets dimmer",
+    "targetMisconceptions": ["current_used_up", "series_parallel_confusion"],
+    "before": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1"]}
+    },
+    "after": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10},
+        {"id": "bulb2", "type": "bulb", "label": "Bulb 2", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1", "bulb2"]}
+    },
+    "transfer": {
+      "question": "Three identical bulbs are placed in series instead of two. What happens to each bulb compared with the two-bulb series circuit?",
+      "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+      "correctOption": "Gets dimmer",
+      "circuit": {
+        "voltage": 12,
+        "compare_component_id": "bulb1",
+        "components": [
+          {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10},
+          {"id": "bulb2", "type": "bulb", "label": "Bulb 2", "resistance": 10},
+          {"id": "bulb3", "type": "bulb", "label": "Bulb 3", "resistance": 10}
+        ],
+        "topology": {"kind": "series", "items": ["bulb1", "bulb2", "bulb3"]}
+      }
+    }
+  },
+  {
+    "id": "parallel-01",
+    "index": 2,
+    "title": "A Second Path",
+    "shortTitle": "Add a parallel path",
+    "concept": "parallel_voltage",
+    "targets": ["Parallel voltage", "Current conservation"],
+    "question": "If a second identical bulb is added in parallel, what happens to bulb 1?",
+    "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+    "correctOption": "Stays the same",
+    "targetMisconceptions": ["parallel_dimming", "current_used_up"],
+    "before": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1"]}
+    },
+    "after": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10},
+        {"id": "bulb2", "type": "bulb", "label": "Bulb 2", "resistance": 10}
+      ],
+      "topology": {"kind": "parallel", "items": ["bulb1", "bulb2"]}
+    },
+    "transfer": {
+      "question": "The added parallel bulb now has twice the resistance. What happens to bulb 1?",
+      "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+      "correctOption": "Stays the same",
+      "circuit": {
+        "voltage": 12,
+        "compare_component_id": "bulb1",
+        "components": [
+          {"id": "bulb1", "type": "bulb", "label": "10 ohm bulb", "resistance": 10},
+          {"id": "bulb2", "type": "bulb", "label": "20 ohm bulb", "resistance": 20}
+        ],
+        "topology": {"kind": "parallel", "items": ["bulb1", "bulb2"]}
+      }
+    }
+  },
+  {
+    "id": "resistance-01",
+    "index": 3,
+    "title": "Resistance And Brightness",
+    "shortTitle": "Change resistance",
+    "concept": "resistance_brightness",
+    "targets": ["Parallel voltage", "Resistance & brightness"],
+    "question": "In a parallel circuit, bulb 1 is replaced with a lower-resistance bulb. What happens to bulb 1?",
+    "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+    "correctOption": "Gets brighter",
+    "targetMisconceptions": ["resistance_misunderstanding", "current_equals_voltage"],
+    "before": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "20 ohm bulb", "resistance": 20},
+        {"id": "bulb2", "type": "bulb", "label": "20 ohm bulb", "resistance": 20}
+      ],
+      "topology": {"kind": "parallel", "items": ["bulb1", "bulb2"]}
+    },
+    "after": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "10 ohm bulb", "resistance": 10},
+        {"id": "bulb2", "type": "bulb", "label": "20 ohm bulb", "resistance": 20}
+      ],
+      "topology": {"kind": "parallel", "items": ["bulb1", "bulb2"]}
+    },
+    "transfer": {
+      "question": "If bulb 1's resistance is cut in half again, what happens to bulb 1?",
+      "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+      "correctOption": "Gets brighter",
+      "circuit": {
+        "voltage": 12,
+        "compare_component_id": "bulb1",
+        "components": [
+          {"id": "bulb1", "type": "bulb", "label": "5 ohm bulb", "resistance": 5},
+          {"id": "bulb2", "type": "bulb", "label": "20 ohm bulb", "resistance": 20}
+        ],
+        "topology": {"kind": "parallel", "items": ["bulb1", "bulb2"]}
+      }
+    }
+  },
+  {
+    "id": "battery-01",
+    "index": 4,
+    "title": "More Voltage",
+    "shortTitle": "Increase voltage",
+    "concept": "ohms_law",
+    "targets": ["Voltage/current relationship", "Resistance & brightness"],
+    "question": "What happens if battery voltage increases while resistance stays the same?",
+    "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+    "correctOption": "Gets brighter",
+    "targetMisconceptions": ["bigger_battery_always_brighter", "current_equals_voltage"],
+    "before": {
+      "voltage": 6,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1"]}
+    },
+    "after": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1"]}
+    },
+    "transfer": {
+      "question": "If voltage increases again across the same bulb, what happens to bulb 1?",
+      "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+      "correctOption": "Gets brighter",
+      "circuit": {
+        "voltage": 18,
+        "compare_component_id": "bulb1",
+        "components": [
+          {"id": "bulb1", "type": "bulb", "label": "Bulb 1", "resistance": 10}
+        ],
+        "topology": {"kind": "series", "items": ["bulb1"]}
+      }
+    }
+  },
+  {
+    "id": "mixed-01",
+    "index": 5,
+    "title": "Series Meets Parallel",
+    "shortTitle": "Mixed circuit",
+    "concept": "mixed_circuits",
+    "targets": ["Transfer", "Multi-step reasoning"],
+    "question": "A new parallel branch is added after the series bulb. What happens to the series bulb?",
+    "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+    "correctOption": "Gets brighter",
+    "targetMisconceptions": ["series_parallel_confusion", "current_used_up"],
+    "before": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Series bulb", "resistance": 10},
+        {"id": "bulb2", "type": "bulb", "label": "Second bulb", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1", "bulb2"]}
+    },
+    "after": {
+      "voltage": 12,
+      "compare_component_id": "bulb1",
+      "components": [
+        {"id": "bulb1", "type": "bulb", "label": "Series bulb", "resistance": 10},
+        {"id": "bulb2", "type": "bulb", "label": "Parallel A", "resistance": 10},
+        {"id": "bulb3", "type": "bulb", "label": "Parallel B", "resistance": 10}
+      ],
+      "topology": {"kind": "series", "items": ["bulb1", {"kind": "parallel", "items": ["bulb2", "bulb3"]}]}
+    },
+    "transfer": {
+      "question": "If one parallel bulb is removed from that mixed circuit, what happens to the series bulb?",
+      "options": ["Gets dimmer", "Gets brighter", "Stays the same", "I'm not sure"],
+      "correctOption": "Gets dimmer",
+      "circuit": {
+        "voltage": 12,
+        "compare_component_id": "bulb1",
+        "components": [
+          {"id": "bulb1", "type": "bulb", "label": "Series bulb", "resistance": 10},
+          {"id": "bulb2", "type": "bulb", "label": "Remaining bulb", "resistance": 10}
+        ],
+        "topology": {"kind": "series", "items": ["bulb1", "bulb2"]}
+      }
+    }
+  }
+]
